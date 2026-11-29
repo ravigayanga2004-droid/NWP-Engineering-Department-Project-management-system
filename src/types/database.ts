@@ -126,8 +126,14 @@ isOneToOne: false
 "has_fund":
 { Args: { "fund_id": string }; Returns: boolean
                            },
+"is_role":
+{ Args: { "roles": (Database["public"]['Enums']["app_role"])[] }; Returns: boolean
+                           },
 "mfa_ok":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"setting_numeric":
+{ Args: { "key": string }; Returns: number
                            }
           }
           Enums: {
