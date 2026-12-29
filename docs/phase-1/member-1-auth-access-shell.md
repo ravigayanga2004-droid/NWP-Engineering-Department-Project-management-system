@@ -21,7 +21,7 @@ You build the foundation everyone else stands on: sign-in with MFA, roles and da
 
 ### Week 2 – sign-in and shell
 
-- [ ] `/login` (email + password, generic error message – never say whether the email exists).
+- [x] `/login` (email + password, generic error message – never say whether the email exists).
 - [ ] `/mfa/setup` (TOTP enrol with QR code via `supabase.auth.mfa.enroll`) and `/mfa/verify` (6-digit code).
 - [ ] Update `requireUser()` if your profile columns differ from the scaffold.
 - [ ] `(app)/layout.tsx`: header (NWP emblem from `public/branding/`, department name, user menu, sign out), sidebar from `nav-items.ts` filtered by role.

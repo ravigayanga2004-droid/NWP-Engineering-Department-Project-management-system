@@ -2,7 +2,7 @@
 
 ## Overview
 
-Week 1 sets up the database tables, permissions, and audit log that other features use. The login screens, user administration page, and audit viewer are planned for later weeks.
+Staff sign in at `/login` with their email and password. Supabase Auth checks the credentials. Failed attempts show a generic error. A successful attempt confirms the password step. Two-step verification is required before accessing protected pages.
 
 ## Roles and access
 
