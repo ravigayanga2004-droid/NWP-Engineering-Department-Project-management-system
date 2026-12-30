@@ -1,9 +1,11 @@
 ---
 name: nwp-domain
-description: Business rules of the NWP School Works system – Estimate No vs Tender No and how the Estimate No is built, sections (Education/Health/Other), the request → DE estimate → Rs 5M HO check → send workflow, status order and stage funnel, money rules (1% DON estimation fee, retention days, VAT on bills), roles, divisions and funds. Use before writing or reviewing any feature code, migration, test data or UI text for this project, or when a question involves estimates, tenders, statuses, divisions or who may do what.
+description: Business rules of the NWP Engineering Department's Project Management System (schools, hospitals and other projects) – Estimate No vs Tender No and how the Estimate No is built, sections (Education/Health/Other), the request → DE estimate → Rs 5M HO check → send workflow, status order and stage funnel, money rules (1% DON estimation fee, retention days, VAT on bills), roles, divisions and funds. Use before writing or reviewing any feature code, migration, test data or UI text for this project, or when a question involves estimates, tenders, statuses, divisions or who may do what.
 ---
 
-# NWP School Works – domain rules
+# NWP Engineering Department projects – domain rules
+
+The system is for **all** of the department's projects – schools, hospitals and other departments' works. Never call it a school system, and use "site" (not "school") in UI text for the place a work is for.
 
 The system replaces the Department of Engineering Services (North Western Province, Sri Lanka) Estimate Register and its 80-sheet monthly progress workbook. Users are internal staff only. The government pays contractors; NWP measures and certifies.
 
@@ -83,4 +85,4 @@ Money `numeric(14,2)`, shown `Rs 1,234,567.00`. Dates `date` / ISO in code, `DD/
 
 ## Test data
 
-Use made-up schools and people in seeds and tests. Never copy real department files, names or amounts into the repo.
+Use made-up sites (schools, hospitals, offices) and people in seeds and tests. Never copy real department files, names or amounts into the repo.

@@ -9,7 +9,8 @@ describe("parseWorksFilters", () => {
   });
 
   it("ignores bad values instead of crashing", () => {
-    const f = parseWorksFilters({ year: "abc", type: "big", stage: "xyz", page: "-5" });
+    const f = parseWorksFilters({ section: "X", year: "abc", type: "big", stage: "xyz", page: "-5" });
+    expect(f.section).toBeUndefined();
     expect(f.year).toBeUndefined();
     expect(f.type).toBeUndefined();
     expect(f.stage).toBeUndefined();
@@ -39,6 +40,19 @@ describe("selectWorks", () => {
       expect(row.division_code).toBe("Kul");
       expect(row.description.toLowerCase()).toContain("toilet");
     }
+  });
+
+  it("filters by section, so hospital works are listed apart from school works", () => {
+    const result = selectWorks(MOCK_WORKS, parseWorksFilters({ section: "H" }));
+    expect(result.total).toBeGreaterThan(0);
+    expect(result.total).toBeLessThan(MOCK_WORKS.length);
+    for (const row of result.rows) expect(row.estimate_no).toMatch(/^NWPEng\/H\//);
+  });
+
+  it("finds a work by its site name", () => {
+    const result = selectWorks(MOCK_WORKS, parseWorksFilters({ q: "base hospital" }));
+    expect(result.total).toBeGreaterThan(0);
+    for (const row of result.rows) expect(row.site_name).toBe("Wewagama Base Hospital");
   });
 
   it("tab counts add up and ignore the chosen tab", () => {
