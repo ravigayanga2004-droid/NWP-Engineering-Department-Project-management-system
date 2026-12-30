@@ -8,9 +8,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# NWP School Works System – instructions for AI agents
+# NWP Engineering Department Project Management System – instructions for AI agents
 
-Next.js 16 (App Router, TypeScript, Tailwind, shadcn/ui) on Vercel + Supabase (Postgres, Auth with MFA, Storage). A government system for the Department of Engineering Services, North Western Province, Sri Lanka – security and data correctness come first.
+Next.js 16 (App Router, TypeScript, Tailwind, shadcn/ui) on Vercel + Supabase (Postgres, Auth with MFA, Storage). A government system for the Department of Engineering Services, North Western Province, Sri Lanka. It covers **all** of the department's projects – schools, hospitals and other departments' buildings, not only schools – security and data correctness come first.
 
 This file is the development contract for every member and every AI session. If it conflicts with your assumption, this file wins. If it conflicts with a more specific doc, the specific doc wins – and record the contradiction in `.agent/open-questions.md`.
 

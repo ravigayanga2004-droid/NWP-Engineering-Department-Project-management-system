@@ -4,6 +4,7 @@ Team-wide status, newest first. One dated line or short block per change that ot
 
 ## 2026-12-30
 
+- The app is now named **Project Management System**: it covers schools, hospitals and all other department projects. The works list uses `site_name` and has a Section filter. Member 2: see OQ-12 before writing the `ref` migration.
 - Merged into `dev` and `main`: Member 1's `auth` migrations and `/login` (PRs #11, #17, #18). Members 2 and 3: run `npm run db:reset && npm run db:types`. `/mfa/*` and the `(app)` layout do not exist yet, so no protected page can be opened.
 - Works list filters, mock data and translations are in `src/features/works-list` (Member 4). The `/works` page itself is not built yet.
 - CI was red on `dev` and `main` because of `npm audit`. Fixed with patched lockfile versions and `overrides` for `exceljs` (`unzipper`, `uuid`). Do not run `npm audit fix --force`: it downgrades `exceljs`.

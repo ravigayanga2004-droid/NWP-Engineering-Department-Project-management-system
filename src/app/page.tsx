@@ -16,7 +16,7 @@ export default function Home() {
             Department of Engineering Services · North Western Province
           </p>
           <h1 className="text-2xl font-semibold tracking-tight">
-            School Works Management System
+            Project Management System
           </h1>
         </div>
         <p className="text-sm text-muted-foreground">

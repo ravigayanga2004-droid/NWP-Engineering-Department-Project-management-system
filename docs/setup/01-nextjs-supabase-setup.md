@@ -46,7 +46,7 @@ rm -rf nwp-works/.next nwp-works/README.md
 mv nwp-works/* nwp-works/.gitignore . && rmdir nwp-works      # move the app to the repo root
 mkdir -p public && mv ../_keep/branding public/branding        # logos become /branding/... URLs
 mv ../_keep/README.md README.md && rmdir ../_keep             # keep our README
-# package name set to "nwp-school-works"
+# package name set to "nwp-project-management"
 ```
 
 ## 2. Add the libraries

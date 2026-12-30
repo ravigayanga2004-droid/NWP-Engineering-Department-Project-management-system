@@ -1,6 +1,6 @@
 {
   "title": "Works",
-  "subtitle": "All school works you can see. Click an Estimate No to open the work.",
+  "subtitle": "All works you can see. Click an Estimate No to open the work.",
   "export": "Export to Excel",
   "exportSoon": "Excel export is added in week 4",
   "loading": "Loading works…",
@@ -21,7 +21,9 @@
   },
   "filters": {
     "search": "Search",
-    "searchPlaceholder": "Estimate No, school or work… (press Enter)",
+    "searchPlaceholder": "Estimate No, site or work… (press Enter)",
+    "section": "Section",
+    "allSections": "All sections",
     "year": "Year",
     "allYears": "All years",
     "fund": "Fund",
@@ -33,9 +35,14 @@
     "new": "New",
     "repair": "Repair"
   },
+  "sections": {
+    "E": "Education",
+    "H": "Health",
+    "O": "Other Department"
+  },
   "columns": {
     "estimateNo": "Estimate No",
-    "school": "School",
+    "site": "Site",
     "work": "Work",
     "division": "Division",
     "fund": "Fund",
