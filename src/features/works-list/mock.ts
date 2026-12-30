@@ -1,6 +1,6 @@
 // MADE-UP data for building the page before the real tables exist.
 // Never put real department data here.
-import type { Option, WorkRow, WorkStatus, WorkType } from "./types";
+import type { Option, Section, WorkRow, WorkStatus, WorkType } from "./types";
 
 const DIVISIONS = [
   { code: "Kul", name: "Kuliyapitiya" },
@@ -14,22 +14,56 @@ const DIVISIONS = [
 
 const FUNDS = ["PSDG", "REC", "CBG", "DON", "OTHER"];
 
-const INSTITUTES = ["CM", "PED", "MOE"];
+// Section of each work – repeats down the list
+const SECTION_CYCLE: Section[] = ["E", "E", "H", "O"];
 
-const SCHOOLS = [
-  "Nelumpura M.V.", "Mahagama Central College", "Wewagama K.V.",
-  "Udagama P.V.", "Kithulgama C.C.", "Pansalgama K.V.",
-  "Siriwardana K.V.", "Ranpokuna M.M.V.", "Dambagolla K.V.",
-];
-
-const WORKS: [WorkType, string][] = [
-  ["new", "Construction of 80x25 classroom building"],
-  ["repair", "Repair of 100x20 classroom roof"],
-  ["new", "Construction of toilet unit"],
-  ["repair", "Repair of electricity supply"],
-  ["new", "Sanitary and water facilities"],
-  ["repair", "Slab repair of 70x20 classroom"],
-];
+const SAMPLES: Record<
+  Section,
+  { institutes: string[]; sites: string[]; works: [WorkType, string][] }
+> = {
+  E: {
+    institutes: ["CM", "PED", "MOE"],
+    sites: [
+      "Nelumpura M.V.", "Mahagama Central College", "Wewagama K.V.",
+      "Udagama P.V.", "Kithulgama C.C.", "Pansalgama K.V.",
+      "Siriwardana K.V.", "Ranpokuna M.M.V.", "Dambagolla K.V.",
+    ],
+    works: [
+      ["new", "Construction of 80x25 classroom building"],
+      ["repair", "Repair of 100x20 classroom roof"],
+      ["new", "Construction of toilet unit"],
+      ["repair", "Repair of electricity supply"],
+      ["new", "Sanitary and water facilities"],
+      ["repair", "Slab repair of 70x20 classroom"],
+    ],
+  },
+  H: {
+    institutes: ["CM"],
+    sites: [
+      "Nelumpura Divisional Hospital", "Wewagama Base Hospital",
+      "Udagama Dispensary",
+    ],
+    works: [
+      ["new", "Construction of outpatient building"],
+      ["repair", "Repair of ward roof"],
+      ["new", "Construction of staff quarters"],
+      ["repair", "Repair of water supply"],
+    ],
+  },
+  O: {
+    institutes: ["CM", "DoSD"],
+    sites: [
+      "Mahagama Sports Complex", "Kithulgama Divisional Office",
+      "Ranpokuna Community Hall",
+    ],
+    works: [
+      ["new", "Construction of pavilion"],
+      ["repair", "Repair of office building"],
+      ["new", "Construction of boundary wall"],
+      ["repair", "Repair of electricity supply"],
+    ],
+  },
+};
 
 // [status, waiting for HO check?] – repeats down the list
 const STATUS_CYCLE: [WorkStatus, boolean][] = [
@@ -45,9 +79,12 @@ const STATUS_CYCLE: [WorkStatus, boolean][] = [
 function makeWork(i: number): WorkRow {
   const division = DIVISIONS[i % DIVISIONS.length];
   const fund = FUNDS[i % FUNDS.length];
-  const institute = INSTITUTES[i % INSTITUTES.length];
-  const school = SCHOOLS[i % SCHOOLS.length];
-  const [workType, description] = WORKS[i % WORKS.length];
+  const section = SECTION_CYCLE[i % SECTION_CYCLE.length];
+  const { institutes, sites, works } = SAMPLES[section];
+  const round = Math.floor(i / SECTION_CYCLE.length);
+  const institute = institutes[round % institutes.length];
+  const site = sites[round % sites.length];
+  const [workType, description] = works[round % works.length];
   const [status, waitingHoCheck] = STATUS_CYCLE[i % STATUS_CYCLE.length];
 
   const year = i % 5 === 0 ? 2025 : 2026;
@@ -62,9 +99,10 @@ function makeWork(i: number): WorkRow {
 
   return {
     id: `mock-${i + 1}`,
-    estimate_no: `NWPEng/E/${year}/${serial}/${institute}/${fund}/${division.code} ${divisionSerial}`,
+    estimate_no: `NWPEng/${section}/${year}/${serial}/${institute}/${fund}/${division.code} ${divisionSerial}`,
     estimate_year: year,
-    school_name: school,
+    section,
+    site_name: site,
     description,
     division_code: division.code,
     division_name: division.name,

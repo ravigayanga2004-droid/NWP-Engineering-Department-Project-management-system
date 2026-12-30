@@ -1,13 +1,14 @@
 // Reads the filters from the URL, checks them, and picks the rows to show.
 // No React here, so it is easy to test (filters.test.ts).
 import { z } from "zod";
-import { STAGES, type Stage, type WorkRow } from "./types";
+import { SECTIONS, STAGES, type Stage, type WorkRow } from "./types";
 
 export const PAGE_SIZE = 10;
 
 /** Bad values in the URL are ignored (.catch) instead of crashing the page. */
 export const worksFiltersSchema = z.object({
   q: z.string().trim().max(100).optional().catch(undefined),
+  section: z.enum(SECTIONS).optional().catch(undefined),
   year: z.coerce.number().int().min(2000).max(2100).optional().catch(undefined),
   fund: z.string().max(20).optional().catch(undefined),
   division: z.string().max(10).optional().catch(undefined),
@@ -41,13 +42,14 @@ export function stageOf(row: WorkRow): Stage | null {
 
 /** All filters except the status tab. */
 function matches(row: WorkRow, filters: WorksFilters): boolean {
+  if (filters.section && row.section !== filters.section) return false;
   if (filters.year && row.estimate_year !== filters.year) return false;
   if (filters.fund && row.fund_code !== filters.fund) return false;
   if (filters.division && row.division_code !== filters.division) return false;
   if (filters.type && row.work_type !== filters.type) return false;
   if (filters.q) {
     const q = filters.q.toLowerCase();
-    const text = `${row.estimate_no} ${row.school_name} ${row.description}`.toLowerCase();
+    const text = `${row.estimate_no} ${row.site_name} ${row.description}`.toLowerCase();
     if (!text.includes(q)) return false;
   }
   return true;

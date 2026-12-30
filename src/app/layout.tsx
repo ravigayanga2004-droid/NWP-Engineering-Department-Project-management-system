@@ -14,11 +14,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "School Works Management System",
-    template: "%s · NWP School Works",
+    default: "Project Management System",
+    template: "%s · NWP Engineering",
   },
   description:
-    "School works management for the Department of Engineering Services, North Western Province.",
+    "Project management for the Department of Engineering Services, North Western Province.",
   robots: { index: false, follow: false },
 };
 
