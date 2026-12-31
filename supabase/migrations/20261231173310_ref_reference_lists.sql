@@ -1,23 +1,23 @@
 CREATE TABLE public.sections (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     code text NOT NULL UNIQUE CHECK (code IN ('E', 'H', 'O')),
-    name text NOT NULL UNIQUE
+    name text NOT NULL UNIQUE CHECK (char_length(btrim(name)) BETWEEN 1 AND 160)
 );
 
 CREATE TABLE public.institutes (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    code text NOT NULL UNIQUE CHECK (code ~ '^[A-Za-z]+$'),
-    name text NOT NULL UNIQUE
+    code text NOT NULL UNIQUE CHECK (code ~ '^[A-Za-z]{2,16}$'),
+    name text NOT NULL UNIQUE CHECK (char_length(btrim(name)) BETWEEN 1 AND 160)
 );
 
 CREATE TABLE public.programs (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    name text NOT NULL UNIQUE
+    name text NOT NULL UNIQUE CHECK (char_length(btrim(name)) BETWEEN 1 AND 160)
 );
 
 CREATE TABLE public.district_secretariats (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    name text NOT NULL,
+    name text NOT NULL CHECK (char_length(btrim(name)) BETWEEN 1 AND 160),
     division_id uuid NOT NULL REFERENCES public.divisions(id),
     UNIQUE (division_id, name)
 );

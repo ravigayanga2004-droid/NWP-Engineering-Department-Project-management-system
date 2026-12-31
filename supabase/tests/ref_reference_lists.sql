@@ -3,7 +3,7 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SET LOCAL search_path = public, extensions;
 
-SELECT plan(9);
+SELECT plan(12);
 
 INSERT INTO auth.users (id, email) VALUES
     ('00000000-0000-4000-8000-000000000201', 'ref-clerk@example.test'),
@@ -36,6 +36,25 @@ SELECT throws_ok(
 );
 
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000202","aal":"aal2"}';
+
+SELECT throws_ok(
+    $$INSERT INTO public.sections (code, name) VALUES ('X', 'Synthetic section')$$,
+    '23514',
+    NULL,
+    'database rejects unsupported section codes'
+);
+SELECT throws_ok(
+    $$INSERT INTO public.programs (name) VALUES ('   ')$$,
+    '23514',
+    NULL,
+    'database rejects blank program names'
+);
+SELECT throws_ok(
+    $$INSERT INTO public.sections (code, name) VALUES ('E', 'Synthetic duplicate')$$,
+    '23505',
+    NULL,
+    'database enforces unique section codes'
+);
 
 INSERT INTO public.programs (name) VALUES ('Synthetic test program');
 SELECT is(
