@@ -68,3 +68,27 @@ Numbers in tables: `text-right tabular-nums`.
 ## Components
 
 Entries are added by `/imprint` as components are built (one entry per component type, updated in place).
+
+### Status badge
+
+File `src/features/estimates/components/status-badge.tsx` · 2026-12-31 · [Status Badge](https://www.figma.com/design/scdj35S8ZQipZ9aM12foIY?node-id=3-90)
+
+| Property | Classes |
+| --- | --- |
+| Shape and text | `rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap` |
+| Background and accent | Status colours above, neutral for later stages |
+
+Use `StatusBadge` from `@/features/estimates`. Only EUP accepts the blue HO check variation. The label conveys the state without colour.
+
+### Estimate inbox and work details
+
+Files `src/features/estimates/components/{inbox,work-details,timeline}.tsx` · 2026-12-31 · Screens 05–07
+
+| Property | Classes |
+| --- | --- |
+| Panels | `rounded-lg border bg-card p-4`, `bg-muted` for the queue header |
+| Text | `text-2xl font-semibold` page titles, `text-lg font-semibold` section titles, `text-xs text-muted-foreground` captions |
+| Queue links | `hover:bg-muted/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring` |
+| Values | `font-mono text-blue-600` estimate links, `tabular-nums` dates and amounts, `text-destructive` overdue label |
+
+One link per work. The return link uses the shared small outline button style. Pending stages carry a text label and a dashed circle. Direct Figma comparison is pending.
