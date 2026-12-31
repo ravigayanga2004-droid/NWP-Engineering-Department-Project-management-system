@@ -23,7 +23,27 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "divisions": {
+            "district_secretariats": {
+                  Row: {
+                    "division_id": string,"id": string,"name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "division_id": string,"id"?: string,"name": string
+                  }
+                  Update: {
+                    "division_id"?: string,"id"?: string,"name"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "district_secretariats_division_id_fkey"
+      columns: ["division_id"]
+isOneToOne: false
+      referencedRelation: "divisions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"divisions": {
                   Row: {
                     "code": string,"id": string,"name": string
                   }
@@ -38,6 +58,20 @@ export type Database = {
                     
                   ]
                 },"funds": {
+                  Row: {
+                    "code": string,"id": string,"name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"id"?: string,"name": string
+                  }
+                  Update: {
+                    "code"?: string,"id"?: string,"name"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"institutes": {
                   Row: {
                     "code": string,"id": string,"name": string
                   }
@@ -96,6 +130,34 @@ isOneToOne: false
       referencedRelation: "divisions"
       referencedColumns: ["id"]
     }
+                  ]
+                },"programs": {
+                  Row: {
+                    "id": string,"name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"name": string
+                  }
+                  Update: {
+                    "id"?: string,"name"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"sections": {
+                  Row: {
+                    "code": string,"id": string,"name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"id"?: string,"name": string
+                  }
+                  Update: {
+                    "code"?: string,"id"?: string,"name"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"settings": {
                   Row: {
