@@ -1,6 +1,6 @@
 # Project documentation
 
-School Works Management System for the Department of Engineering Services, North Western Province.
+Project Management System for the Department of Engineering Services, North Western Province. It covers all of the department's projects: schools, hospitals and other departments' works.
 
 Full specification (workflow, data model, rules, security): [NWP School Works System – Workflow & Data Model Spec](https://claude.ai/artifact/Tz5mPsNagmcuqhNkZRn97q)
 

@@ -4,6 +4,7 @@ Questions that block or shape work. Add new ones at the top with an ID, who rais
 
 | ID | Question | Raised by | Ask | Status |
 | --- | --- | --- | --- | --- |
+| OQ-12 | The contracts plan a `schools` table and `works.school_id`, and Phase 1 screens show Education only. Hospitals and other sites do not fit. Change to a general `sites` table with a site type, and show all sections in Phase 1? Decide before Member 2 writes the `ref` migration | Member 4 | Team, Department | Open |
 | OQ-01 | What is the 1% "Cost for Estimation" on DON works, and who pays it? | Formula analysis | Department | Open |
 | OQ-02 | What is the 15% part in hand-typed bill sums (85/15 split)? | Formula analysis | Department | Open |
 | OQ-03 | Do Health and Other Department works follow the same workflow (DE estimate, Rs 5M HO check)? | Formula analysis | Department | Open |

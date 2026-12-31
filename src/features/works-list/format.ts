@@ -1,4 +1,5 @@
-// How numbers look on screen (contracts.md: money with 2 decimals, e.g. 1,234,567.00).
+// How numbers look in the works list: 2 decimals with thousands separators.
+// "Rs" is not included; contracts.md shows it as "Rs 1,234,567.00" where it stands alone.
 const money = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,

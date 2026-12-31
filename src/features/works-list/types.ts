@@ -7,6 +7,10 @@ export const WORK_STATUSES = [
 ] as const;
 export type WorkStatus = (typeof WORK_STATUSES)[number];
 
+/** Who the project is for: Education (schools), Health (hospitals), Other Department. */
+export const SECTIONS = ["E", "H", "O"] as const;
+export type Section = (typeof SECTIONS)[number];
+
 export type WorkType = "new" | "repair";
 
 /** The status tabs at the top of the page. */
@@ -18,7 +22,9 @@ export type WorkRow = {
   id: string;
   estimate_no: string;
   estimate_year: number;
-  school_name: string;
+  section: Section;
+  /** The place the work is for: a school, hospital, office… */
+  site_name: string;
   description: string;
   division_code: string;
   division_name: string;
@@ -31,4 +37,3 @@ export type WorkRow = {
 };
 
 export type Option = { value: string; label: string };
-
