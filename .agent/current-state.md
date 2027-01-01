@@ -2,6 +2,10 @@
 
 Team-wide status, newest first. One dated line or short block per change that other members need to know (migration merged, contract changed, blocker, environment ready). Personal session notes go in `.agent/memory/member-<N>.md` via `/remember save`.
 
+## 2026-12-31
+
+- Member 3 on `feat/estimate-week-1-2` — read-only inboxes and sample work details, shared status helpers and an [inactive SQL draft](../docs/features/estimate-draft.sql). Pending [Member 1 translation review](handoffs/2026-12-31-m3-to-m1-estimates.md) and [Member 2/4 interface confirmation](handoffs/2026-12-31-m3-to-m2-m4-estimates.md). No live schema change.
+
 ## 2026-12-30
 
 - The app is now named **Project Management System**: it covers schools, hospitals and all other department projects. The works list uses `site_name` and has a Section filter. Member 2: see OQ-12 before writing the `ref` migration.
