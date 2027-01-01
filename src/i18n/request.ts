@@ -9,11 +9,12 @@ export default getRequestConfig(async ({ locale: requestedLocale }) => {
     requestedLocale ?? (await cookies()).get("NEXT_LOCALE")?.value;
   const locale = hasLocale(locales, preferredLocale) ? preferredLocale : "en";
 
-  const [common, auth, shell, worksList] = await Promise.all([
+  const [common, auth, shell, worksList, estimates] = await Promise.all([
     import(`../../messages/${locale}/common.json`),
     import(`../../messages/${locale}/auth.json`),
     import(`../../messages/${locale}/shell.json`),
     import(`../../messages/${locale}/works-list.json`),
+    import(`../../messages/${locale}/estimates.json`),
   ]);
 
   return {
@@ -23,6 +24,7 @@ export default getRequestConfig(async ({ locale: requestedLocale }) => {
       auth: auth.default,
       shell: shell.default,
       "works-list": worksList.default,
+      estimates: estimates.default,
     },
   };
 });
