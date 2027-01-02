@@ -18,7 +18,7 @@ You build how a request enters the system: the reference lists, the request lett
 
 ### Week 1 – Estimate No library (no database needed)
 
-- [ ] `src/lib/estimate-no/`: `parseEstimateNo`, `validateEstimateNo`, `formatEstimateNo`, `instituteInitials` – same rule as the department's original Google Sheet formula (see [contracts](contracts.md#estimate-no-format-same-rule-as-the-departments-original-google-sheet) and [workbook formula analysis](../analysis/workbook-formulas.md)). Vitest tests: `NWPEng/E/2026/266/MOE/OTHER/Kul 033`, 4-digit serial `NWPEng/E/2025/1072/DoSD/SPORTS/Wen 113`, section `H` and `O` examples, `instituteInitials('Department of Sports Development') === 'DoSD'`, bad ones `OTHER -D`, lowercase `war`.
+- [x] `src/lib/estimate-no/`: `parseEstimateNo`, `validateEstimateNo`, `formatEstimateNo`, `instituteInitials` – same rule as the department's original Google Sheet formula (see [contracts](contracts.md#estimate-no-format-same-rule-as-the-departments-original-google-sheet) and [workbook formula analysis](../analysis/workbook-formulas.md)). Vitest tests: `NWPEng/E/2026/266/MOE/OTHER/Kul 033`, 4-digit serial `NWPEng/E/2025/1072/DoSD/SPORTS/Wen 113`, section `H` and `O` examples, `instituteInitials('Department of Sports Development') === 'DoSD'`, bad ones `OTHER -D`, lowercase `war`.
 - [ ] Collect reference lists: institutes (CM, PED, MOE, DoSD), programs (from workbook sheet names), district secretariats per division (ask Member 4 to get the list), schools (Member 4's import parser gives you the names).
 
 ### Week 2 – reference data
