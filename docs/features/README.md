@@ -5,8 +5,8 @@ One file per feature, written by the feature's owner when the slice is finished 
 | Feature | Doc | Owner |
 | --- | --- | --- |
 | Auth, access & app shell | [auth-and-access.md](auth-and-access.md) | Member 1 |
-| Register (letters, works, Estimate No) | `register.md` (to write) | Member 2 |
-| Estimate workflow | `estimate-workflow.md` (to write) | Member 3 |
+| Register (letters, works, Estimate No) | [register.md](register.md) | Member 2 |
+| Estimate workflow | [estimate-workflow.md](estimate-workflow.md) | Member 3 |
 | Works list & import | `works-list-and-import.md` (to write) | Member 4 |
 
 ## Template
