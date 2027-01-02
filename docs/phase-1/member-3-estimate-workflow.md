@@ -30,9 +30,9 @@ Threshold = `setting_numeric('ho_check_threshold')` (Rs 5,000,000), never a lite
 ### Weeks 1–2 – UI on mock data + migration draft
 
 - [ ] Agree function signatures in [contracts](contracts.md) with Members 2 and 4 (day 1–2).
-- [ ] `src/features/estimates/mock.ts`; build `/inbox/de`, `/inbox/ho-check` and `/works/[id]` layouts against it.
-- [ ] `<StatusBadge>`, `statusLabel()`, `statusRank()` and `FUNNEL_STAGES` (exported – Member 4 uses them in the list, Phase 3 dashboards use the funnel).
-- [ ] Draft the `estimate` migration (merge after Member 2's `register` migration).
+- [x] `src/features/estimates/mock.ts`; build `/inbox/de`, `/inbox/ho-check` and `/works/[id]` layouts against it.
+- [x] `<StatusBadge>`, `statusLabel()`, `statusRank()` and `FUNNEL_STAGES` (exported – Member 4 uses them in the list, Phase 3 dashboards use the funnel).
+- [x] Draft the [estimate migration](../features/estimate-draft.sql) (activate after Member 2's `register` migration).
 
 ### Week 3 – `estimate` migration
 
